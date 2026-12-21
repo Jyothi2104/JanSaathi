@@ -1,93 +1,40 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
 const router = express.Router();
+const { OFFICER_USERNAME, OFFICER_PASSWORD_HASH, JWT_SECRET } = process.env;
 
-const OFFICER_USERNAME = "officer";
-const OFFICER_PASSWORD = "jansaathi123";
+if (!OFFICER_USERNAME || !OFFICER_PASSWORD_HASH || !JWT_SECRET) {
+    throw new Error("Set OFFICER_USERNAME, OFFICER_PASSWORD_HASH and JWT_SECRET in .env");
+}
 
-// Officer Login Route
-router.post("/login", (req, res) => {
-    try {
-        const { username, password } = req.body;
+router.post("/login", async (req, res) => {
+    const { username, password } = req.body || {};
+    const valid = username === OFFICER_USERNAME &&
+        typeof password === "string" &&
+        await bcrypt.compare(password, OFFICER_PASSWORD_HASH);
 
-        if (!username || !password) {
-            return res.status(400).json({
-                message: "Username and password are required"
-            });
-        }
+    if (!valid) return res.status(401).json({ message: "Invalid username or password" });
 
-        if (
-            username !== OFFICER_USERNAME ||
-            password !== OFFICER_PASSWORD
-        ) {
-            return res.status(401).json({
-                message: "Invalid username or password"
-            });
-        }
-
-        const token = jwt.sign(
-            {
-                username: username,
-                role: "officer"
-            },
-            process.env.JWT_SECRET || "jansaathi_jwt_secret_key",
-            {
-                expiresIn: "12h"
-            }
-        );
-
-        res.json({
-            message: "Login successful",
-            token: token,
-            officer: {
-                username: username,
-                role: "officer"
-            }
-        });
-
-    } catch (error) {
-        console.error("Login error:", error);
-
-        res.status(500).json({
-            message: "Login process failed"
-        });
-    }
+    const token = jwt.sign({ username, role: "officer" }, JWT_SECRET, { expiresIn: "12h" });
+    res.json({ token, officer: { username, role: "officer" } });
 });
 
-// Middleware to verify JWT for protected officer routes
 function verifyOfficerToken(req, res, next) {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res.status(401).json({
-            message: "Authorization token required"
-        });
+    const [type, token] = (req.headers.authorization || "").split(" ");
+    if (type !== "Bearer" || !token) {
+        return res.status(401).json({ message: "Authorization token required" });
     }
-
-    const token = authHeader.split(" ")[1];
-
     try {
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET || "jansaathi_jwt_secret_key"
-        );
-        req.user = decoded;
+        req.user = jwt.verify(token, JWT_SECRET);
         next();
-    } catch (error) {
-        return res.status(403).json({
-            message: "Invalid or expired token"
-        });
+    } catch {
+        res.status(403).json({ message: "Invalid or expired token" });
     }
 }
 
-// Verification route to validate current token
-router.get("/me", verifyOfficerToken, (req, res) => {
-    res.json({
-        valid: true,
-        user: req.user
-    });
-});
+router.get("/me", verifyOfficerToken, (req, res) => res.json({ valid: true, user: req.user }));
 
 module.exports = router;
 module.exports.verifyOfficerToken = verifyOfficerToken;

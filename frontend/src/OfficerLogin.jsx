@@ -21,14 +21,7 @@ function OfficerLogin() {
     const [errorMsg, setErrorMsg] = useState("");
     const [successMsg, setSuccessMsg] = useState("");
 
-    // Quick fill demo officer credentials
-    const fillDemoCredentials = () => {
-        setActiveTab("officer");
-        setUsername("officer");
-        setPassword("jansaathi123");
-        setErrorMsg("");
-        setSuccessMsg("");
-    };
+  
 
     // Handle Officer Login
     const handleOfficerLogin = async (e) => {
@@ -361,24 +354,7 @@ function OfficerLogin() {
                         <small>Submit grievances instantly without signing in</small>
                     </button>
 
-                    {activeTab === "officer" && (
-                        <div className="demo-credentials-box">
-                            <div className="demo-badge-row">
-                                <span className="demo-badge-icon">🔑</span>
-                                <span className="demo-badge-title">Demo Officer Credentials</span>
-                            </div>
-                            <div className="demo-code-flex">
-                                <code>User: <strong>officer</strong> | Pass: <strong>jansaathi123</strong></code>
-                                <button
-                                    type="button"
-                                    onClick={fillDemoCredentials}
-                                    className="btn-quick-fill"
-                                >
-                                    One-Click Fill
-                                </button>
-                            </div>
-                        </div>
-                    )}
+                    
                 </div>
 
             </div>

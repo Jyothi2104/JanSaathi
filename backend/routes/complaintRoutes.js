@@ -1,219 +1,96 @@
 const express = require("express");
+const crypto = require("crypto");
+const { ObjectId } = require("mongodb");
 const { getDB } = require("../database");
 const { analyzeComplaint } = require("../gemini");
-const { ObjectId } = require("mongodb");
+const { verifyOfficerToken } = require("./authRoutes");
 
 const router = express.Router();
+const complaints = () => getDB().collection("complaints");
 
-// Helper to generate readable tracking code e.g. JS-8492
-function generateTrackingCode() {
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    return `JS-${randomDigits}`;
-}
-
-// Submit citizen complaint
 router.post("/", async (req, res) => {
     try {
-        const { complaintText, language } = req.body;
-
+        const { complaintText, language, category } = req.body;
         if (!complaintText || !language) {
-            return res.status(400).json({
-                message: "Complaint text and language are required"
-            });
+            return res.status(400).json({ message: "Complaint text and language are required" });
         }
 
-        // Analyze via Gemini AI
-        const aiResult = await analyzeComplaint(
-            complaintText,
-            language
-        );
-
-        const db = getDB();
-        const trackingCode = generateTrackingCode();
-
+        const ai = await analyzeComplaint(complaintText, language, category);
         const complaint = {
-            trackingCode,
+            trackingCode: `JS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`,
             complaintText,
             language,
-            category: aiResult.category || "other",
-            urgency: aiResult.urgency || "medium",
-            department: aiResult.department || "Municipal Grievance Cell",
-            reply: aiResult.reply || "Your complaint has been submitted successfully.",
+            ...ai,
             status: "New",
             createdAt: new Date(),
             updatedAt: new Date()
         };
 
-        const result = await db
-            .collection("complaints")
-            .insertOne(complaint);
-
-        res.status(201).json({
-            message: "Complaint analyzed and submitted successfully",
-            complaint: {
-                id: result.insertedId,
-                trackingCode,
-                complaintText,
-                language,
-                category: complaint.category,
-                urgency: complaint.urgency,
-                department: complaint.department,
-                reply: complaint.reply,
-                status: complaint.status,
-                createdAt: complaint.createdAt
-            }
-        });
-
+        const result = await complaints().insertOne(complaint);
+        res.status(201).json({ complaint: { ...complaint, id: result.insertedId } });
     } catch (error) {
-        console.error("Complaint submission error:", error);
-
-        res.status(500).json({
-            message: "Failed to analyze or submit complaint"
-        });
+        console.error("Submission error:", error);
+        res.status(500).json({ message: "Failed to submit complaint" });
     }
 });
 
-// Fetch all complaints with optional filtering
-router.get("/", async (req, res) => {
+// Officers only
+router.get("/", verifyOfficerToken, async (req, res) => {
     try {
         const { status, category, urgency, search } = req.query;
-        const db = getDB();
+        const filter = {};
+        if (status && status !== "All") filter.status = String(status);
+        if (category && category !== "All") filter.category = String(category).toLowerCase();
+        if (urgency && urgency !== "All") filter.urgency = String(urgency).toLowerCase();
 
-        let filter = {};
-
-        if (status && status !== "All") {
-            filter.status = status;
+        if (search && String(search).trim()) {
+            const safe = String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(safe, "i");
+            filter.$or = ["complaintText", "trackingCode", "department", "category"]
+                .map((field) => ({ [field]: regex }));
         }
 
-        if (category && category !== "All") {
-            filter.category = category.toLowerCase();
-        }
-
-        if (urgency && urgency !== "All") {
-            filter.urgency = urgency.toLowerCase();
-        }
-
-        if (search && search.trim() !== "") {
-            const searchRegex = new RegExp(search.trim(), "i");
-            filter.$or = [
-                { complaintText: searchRegex },
-                { trackingCode: searchRegex },
-                { department: searchRegex },
-                { category: searchRegex }
-            ];
-        }
-
-        const complaints = await db
-            .collection("complaints")
-            .find(filter)
-            .sort({ createdAt: -1 })
-            .toArray();
-
-        res.json(complaints);
-
+        res.json(await complaints().find(filter).sort({ createdAt: -1 }).toArray());
     } catch (error) {
-        console.error("Error fetching complaints:", error);
-
-        res.status(500).json({
-            message: "Failed to fetch complaints"
-        });
+        console.error("Fetch error:", error);
+        res.status(500).json({ message: "Failed to fetch complaints" });
     }
 });
 
-// Track single complaint by ID or tracking code
-router.get("/track/:query", async (req, res) => {
+// Public, but only by tracking code
+router.get("/track/:code", async (req, res) => {
     try {
-        const { query } = req.params;
-        const db = getDB();
-
-        let searchCondition = { trackingCode: query.trim().toUpperCase() };
-
-        if (ObjectId.isValid(query)) {
-            searchCondition = {
-                $or: [
-                    { _id: new ObjectId(query) },
-                    { trackingCode: query.trim().toUpperCase() }
-                ]
-            };
-        }
-
-        const complaint = await db.collection("complaints").findOne(searchCondition);
-
-        if (!complaint) {
-            return res.status(404).json({
-                message: "No complaint found with this Tracking ID or Code"
-            });
-        }
-
+        const complaint = await complaints().findOne(
+            { trackingCode: req.params.code.trim().toUpperCase() },
+            { projection: { _id: 0 } }
+        );
+        if (!complaint) return res.status(404).json({ message: "Complaint not found" });
         res.json(complaint);
-
     } catch (error) {
-        console.error("Error tracking complaint:", error);
-        res.status(500).json({
-            message: "Error retrieving complaint tracking information"
-        });
+        console.error("Tracking error:", error);
+        res.status(500).json({ message: "Failed to track complaint" });
     }
 });
 
-// Update complaint status
-router.patch("/:id/status", async (req, res) => {
+// Officers only
+router.patch("/:id/status", verifyOfficerToken, async (req, res) => {
     try {
         const { id } = req.params;
         const { status } = req.body;
-
-        const allowedStatuses = [
-            "New",
-            "In Progress",
-            "Resolved"
-        ];
-
-        if (!allowedStatuses.includes(status)) {
-            return res.status(400).json({
-                message: "Invalid status"
-            });
+        if (!["New", "In Progress", "Resolved"].includes(status)) {
+            return res.status(400).json({ message: "Invalid status" });
         }
 
-        const db = getDB();
+        const query = ObjectId.isValid(id)
+            ? { $or: [{ _id: new ObjectId(id) }, { trackingCode: id }] }
+            : { trackingCode: id };
+        const result = await complaints().updateOne(query, { $set: { status, updatedAt: new Date() } });
 
-        let query = { trackingCode: id };
-        if (ObjectId.isValid(id)) {
-            query = {
-                $or: [
-                    { _id: new ObjectId(id) },
-                    { trackingCode: id }
-                ]
-            };
-        }
-
-        const result = await db
-            .collection("complaints")
-            .updateOne(
-                query,
-                {
-                    $set: {
-                        status: status,
-                        updatedAt: new Date()
-                    }
-                }
-            );
-
-        if (result.matchedCount === 0) {
-            return res.status(404).json({
-                message: "Complaint not found"
-            });
-        }
-
-        res.json({
-            message: "Complaint status updated successfully",
-            status: status
-        });
-
+        if (!result.matchedCount) return res.status(404).json({ message: "Complaint not found" });
+        res.json({ status });
     } catch (error) {
-        console.error("Error updating complaint:", error);
-
-        res.status(500).json({
-            message: "Failed to update complaint status"
-        });
+        console.error("Update error:", error);
+        res.status(500).json({ message: "Failed to update status" });
     }
 });
 
