@@ -122,7 +122,58 @@ const testCases = [
     },
     {
         complaint: "I need information about a government service",
-        expectedCategory: "other"
+        expectedCategory: "other",
+        expectedUrgency: "low"
+    },
+
+    // Multilingual evaluation cases
+    {
+        complaint: "हमारे मोहल्ले में पिछले तीन दिनों से पानी नहीं आ रहा है।",
+        expectedCategory: "water",
+        expectedUrgency: "high",
+        language: "Hindi"
+    },
+    {
+        complaint: "మా వీధిలో వీధి దీపాలు పని చేయడం లేదు మరియు కరెంట్ తీగ ప్రమాదకరంగా ఉంది.",
+        expectedCategory: "electricity",
+        expectedUrgency: "high",
+        language: "Telugu"
+    },
+    {
+        complaint: "எங்கள் பகுதியில் குப்பை பல நாட்களாக அள்ளப்படவில்லை, துர்நாற்றம் வீசுகிறது.",
+        expectedCategory: "sanitation",
+        expectedUrgency: "medium",
+        language: "Tamil"
+    },
+    {
+        complaint: "আমাদের রাস্তার বড় গর্তের কারণে প্রতিদিন দুর্ঘটনা ঘটছে।",
+        expectedCategory: "roads",
+        expectedUrgency: "high",
+        language: "Bengali"
+    },
+    {
+        complaint: "आमच्या भागातील सरकारी रुग्णालयात डॉक्टर आणि औषधे उपलब्ध नाहीत.",
+        expectedCategory: "health",
+        expectedUrgency: "high",
+        language: "Marathi"
+    },
+    {
+        complaint: "ನಮ್ಮ ಬಡಾವಣೆಯಲ್ಲಿ ಕಸದ ತೊಟ್ಟಿ ತುಂಬಿ ತುಳುಕುತ್ತಿದೆ.",
+        expectedCategory: "sanitation",
+        expectedUrgency: "medium",
+        language: "Kannada"
+    },
+    {
+        complaint: "અમારા વિસ્તારમાં સવારથી વીજળી નથી.",
+        expectedCategory: "electricity",
+        expectedUrgency: "medium",
+        language: "Gujarati"
+    },
+    {
+        complaint: "ഞങ്ങളുടെ തെരുവിലെ കുടിവെള്ള പൈപ്പ് പൊട്ടി വെള്ളം പാഴാകുന്നു.",
+        expectedCategory: "water",
+        expectedUrgency: "high",
+        language: "Malayalam"
     }
 ];
 
