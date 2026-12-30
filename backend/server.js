@@ -24,9 +24,12 @@ const PORT = process.env.PORT || 5000;
 app.disable("x-powered-by");
 app.use(securityHeaders);
 
-const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173")
+const allowedOrigins = (
+    process.env.CORS_ORIGINS ||
+    "http://localhost:5173,http://127.0.0.1:5173,https://jan-saathi-one.vercel.app"
+)
     .split(",")
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 
 app.use(cors({

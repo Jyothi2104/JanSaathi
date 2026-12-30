@@ -1,6 +1,8 @@
 # JanSaathi 🇮🇳
 ### AI-Powered Multilingual Civic Helpdesk & Grievance Portal
 
+**Live Demo:** https://jan-saathi-one.vercel.app · **API Health:** https://jansaathi-backend-mcs0.onrender.com/api/health · **AI Evaluation Report:** [EVALUATION_REPORT.md](backend/evaluations/EVALUATION_REPORT.md)
+
 JanSaathi is an AI-powered civic grievance management platform that helps citizens report public issues and track their complaints in their preferred language. It uses Google Gemini AI to analyze complaints, identify their category and urgency, recommend the appropriate government department, and generate helpful responses.
 
 The platform provides a citizen portal for guest or registered grievance submission and tracking, along with a role-protected officer dashboard for managing complaints and monitoring grievance statistics.
