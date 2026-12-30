@@ -136,15 +136,31 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-## 🧪 AI Evaluation
+## 🧪 AI Evaluation (Measured Live)
 
-From `backend/`:
+Full report: [backend/evaluations/EVALUATION_REPORT.md](backend/evaluations/EVALUATION_REPORT.md) · Raw JSON: [latest-report.json](backend/evaluations/latest-report.json)
+
+Dataset: **58 cases** (30 English valid + 16 multilingual across 8 Indian languages + 12 invalid/gibberish/non-civic inputs).
+
+| Metric | Result | Detail |
+| --- | :---: | --- |
+| **Category Classification Accuracy** | **94.59%** | 35 / 37 valid AI-evaluated cases (100% on water, roads, electricity, health, sanitation) |
+| **Urgency Classification Accuracy** | **81.08%** | 30 / 37 cases |
+| **Invalid-Input Rejection Rate** | **100.00%** | 11 / 11 blocked (6 local in 0ms, 5 by Gemini) |
+| **Valid Complaint Acceptance Rate** | **100.00%** | 37 / 37 accepted (0 false rejects) |
+| **AI Latency — Median (p50)** | **1303 ms** | min 745 ms · mean 2509 ms · p95 7493 ms |
+
+Run the evaluation yourself from `backend/`:
 
 ```bash
 npm run eval
 ```
 
-The evaluation tracks AI-evaluated predictions separately from fallback responses so offline/failed API calls do not inflate accuracy.
+Fallback responses (e.g., transient `503`/timeout) are tracked separately (10 in the latest run) so they never inflate accuracy.
+
+## 🌐 Real-World Deployment
+
+Turnkey configs are included for **Render** (`render.yaml`), **Vercel** (`frontend/vercel.json`), and **Docker** (`backend/Dockerfile`). Follow the 5-minute guide in [DEPLOY.md](DEPLOY.md).
 
 ## 🎯 Objective
 

@@ -4,6 +4,16 @@ require("dotenv").config();
 const VALID_CATEGORIES = ["water", "roads", "electricity", "health", "sanitation", "other"];
 const VALID_URGENCY = ["low", "medium", "high"];
 const MODELS_TO_TRY = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
+const MODEL_TIMEOUT_MS = 12000;
+
+function withTimeout(promise, ms, label) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+        if (timer.unref) timer.unref();
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 
 const FALLBACK_REPLIES = {
     english: "Your complaint has been logged successfully and routed to the municipal officer for review.",
@@ -110,25 +120,29 @@ Return JSON with exactly these fields: isValidComplaint, rejectionReason, catego
 
     for (const modelName of MODELS_TO_TRY) {
         try {
-            const response = await ai.models.generateContent({
-                model: modelName,
-                contents: prompt,
-                config: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: Type.OBJECT,
-                        properties: {
-                            isValidComplaint: { type: Type.BOOLEAN },
-                            rejectionReason: { type: Type.STRING },
-                            category: { type: Type.STRING, enum: VALID_CATEGORIES },
-                            urgency: { type: Type.STRING, enum: VALID_URGENCY },
-                            department: { type: Type.STRING },
-                            reply: { type: Type.STRING }
-                        },
-                        required: ["isValidComplaint", "rejectionReason", "category", "urgency", "department", "reply"]
+            const response = await withTimeout(
+                ai.models.generateContent({
+                    model: modelName,
+                    contents: prompt,
+                    config: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: Type.OBJECT,
+                            properties: {
+                                isValidComplaint: { type: Type.BOOLEAN },
+                                rejectionReason: { type: Type.STRING },
+                                category: { type: Type.STRING, enum: VALID_CATEGORIES },
+                                urgency: { type: Type.STRING, enum: VALID_URGENCY },
+                                department: { type: Type.STRING },
+                                reply: { type: Type.STRING }
+                            },
+                            required: ["isValidComplaint", "rejectionReason", "category", "urgency", "department", "reply"]
+                        }
                     }
-                }
-            });
+                }),
+                MODEL_TIMEOUT_MS,
+                modelName
+            );
 
             if (!response.text) continue;
 

@@ -1,0 +1,787 @@
+{
+  "generatedAt": "2026-12-30T13:31:39.159Z",
+  "datasetSize": 58,
+  "validCasesCount": 46,
+  "invalidCasesCount": 12,
+  "fallbackResponses": 10,
+  "metrics": {
+    "categoryAccuracyPct": 94.59,
+    "categoryCorrect": 35,
+    "categoryEvaluated": 37,
+    "urgencyAccuracyPct": 81.08,
+    "urgencyCorrect": 30,
+    "urgencyEvaluated": 37,
+    "validAcceptanceRatePct": 100,
+    "validAccepted": 37,
+    "validRejectedLocal": 0,
+    "validRejectedAi": 0,
+    "invalidRejectionRatePct": 100,
+    "invalidRejectedTotal": 11,
+    "invalidRejectedLocal": 6,
+    "invalidRejectedAi": 5,
+    "invalidFalseAccept": 0,
+    "invalidEvaluated": 11
+  },
+  "latencyMs": {
+    "samples": 42,
+    "min": 745,
+    "p50": 1303,
+    "mean": 2509,
+    "p95": 7493,
+    "max": 7694
+  },
+  "byLanguage": {
+    "English": {
+      "total": 25,
+      "catCorrect": 23,
+      "urgCorrect": 19,
+      "urgTotal": 25
+    },
+    "Hindi": {
+      "total": 1,
+      "catCorrect": 1,
+      "urgCorrect": 1,
+      "urgTotal": 1
+    },
+    "Telugu": {
+      "total": 0,
+      "catCorrect": 0,
+      "urgCorrect": 0,
+      "urgTotal": 0
+    },
+    "Tamil": {
+      "total": 2,
+      "catCorrect": 2,
+      "urgCorrect": 2,
+      "urgTotal": 2
+    },
+    "Bengali": {
+      "total": 2,
+      "catCorrect": 2,
+      "urgCorrect": 1,
+      "urgTotal": 2
+    },
+    "Marathi": {
+      "total": 2,
+      "catCorrect": 2,
+      "urgCorrect": 2,
+      "urgTotal": 2
+    },
+    "Kannada": {
+      "total": 2,
+      "catCorrect": 2,
+      "urgCorrect": 2,
+      "urgTotal": 2
+    },
+    "Gujarati": {
+      "total": 1,
+      "catCorrect": 1,
+      "urgCorrect": 1,
+      "urgTotal": 1
+    },
+    "Malayalam": {
+      "total": 2,
+      "catCorrect": 2,
+      "urgCorrect": 2,
+      "urgTotal": 2
+    }
+  },
+  "byCategory": {
+    "water": {
+      "total": 8,
+      "correct": 8
+    },
+    "roads": {
+      "total": 6,
+      "correct": 6
+    },
+    "electricity": {
+      "total": 5,
+      "correct": 5
+    },
+    "health": {
+      "total": 6,
+      "correct": 6
+    },
+    "sanitation": {
+      "total": 7,
+      "correct": 7
+    },
+    "other": {
+      "total": 5,
+      "correct": 3
+    }
+  },
+  "details": [
+    {
+      "index": 1,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 2136,
+      "language": "English",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 2,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1530,
+      "language": "English",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 3,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1359,
+      "language": "English",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "high",
+      "urgencyMatch": false
+    },
+    {
+      "index": 4,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 791,
+      "language": "English",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 5,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 6088,
+      "language": "English",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 6,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 980,
+      "language": "English",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 7,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 9506,
+      "language": "English",
+      "complaint": "The road near our school is badly damaged"
+    },
+    {
+      "index": 8,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 4801,
+      "language": "English",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 9,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1129,
+      "language": "English",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 10,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 901,
+      "language": "English",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "medium",
+      "urgencyMatch": false
+    },
+    {
+      "index": 11,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 3155,
+      "language": "English",
+      "complaint": "There has been a power cut in our area since morning"
+    },
+    {
+      "index": 12,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1035,
+      "language": "English",
+      "expectedCategory": "electricity",
+      "predictedCategory": "electricity",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 13,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 13940,
+      "language": "English",
+      "complaint": "Our house has no electricity supply since last night"
+    },
+    {
+      "index": 14,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 996,
+      "language": "English",
+      "expectedCategory": "electricity",
+      "predictedCategory": "electricity",
+      "expectedUrgency": "low",
+      "predictedUrgency": "medium",
+      "urgencyMatch": false
+    },
+    {
+      "index": 15,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1244,
+      "language": "English",
+      "expectedCategory": "electricity",
+      "predictedCategory": "electricity",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 16,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 745,
+      "language": "English",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "high",
+      "predictedUrgency": "medium",
+      "urgencyMatch": false
+    },
+    {
+      "index": 17,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1204,
+      "language": "English",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 18,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 12517,
+      "language": "English",
+      "complaint": "The local primary health center has run out of essential medicines"
+    },
+    {
+      "index": 19,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1162,
+      "language": "English",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 20,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1259,
+      "language": "English",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 21,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 7493,
+      "language": "English",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 22,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 4998,
+      "language": "English",
+      "complaint": "There is garbage piled up near the vegetable market"
+    },
+    {
+      "index": 23,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 3441,
+      "language": "English",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 24,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 4974,
+      "language": "English",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "high",
+      "predictedUrgency": "medium",
+      "urgencyMatch": false
+    },
+    {
+      "index": 25,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1129,
+      "language": "English",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "high",
+      "predictedUrgency": "medium",
+      "urgencyMatch": false
+    },
+    {
+      "index": 26,
+      "type": "valid",
+      "stage": "ai",
+      "passed": false,
+      "latencyMs": 1088,
+      "language": "English",
+      "expectedCategory": "other",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "low",
+      "predictedUrgency": "low",
+      "urgencyMatch": true
+    },
+    {
+      "index": 27,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1505,
+      "language": "English",
+      "expectedCategory": "other",
+      "predictedCategory": "other",
+      "expectedUrgency": "low",
+      "predictedUrgency": "low",
+      "urgencyMatch": true
+    },
+    {
+      "index": 28,
+      "type": "valid",
+      "stage": "ai",
+      "passed": false,
+      "latencyMs": 4078,
+      "language": "English",
+      "expectedCategory": "other",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 29,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1092,
+      "language": "English",
+      "expectedCategory": "other",
+      "predictedCategory": "other",
+      "expectedUrgency": "low",
+      "predictedUrgency": "low",
+      "urgencyMatch": true
+    },
+    {
+      "index": 30,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 7581,
+      "language": "English",
+      "expectedCategory": "other",
+      "predictedCategory": "other",
+      "expectedUrgency": "low",
+      "predictedUrgency": "low",
+      "urgencyMatch": true
+    },
+    {
+      "index": 31,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1204,
+      "language": "Hindi",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 32,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 13659,
+      "language": "Hindi",
+      "complaint": "हमारी गली में कचरा चार दिनों से नहीं उठाया गया है।"
+    },
+    {
+      "index": 33,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 4368,
+      "language": "Telugu",
+      "complaint": "మా వీధిలో వీధి దీపాలు పని చేయడం లేదు మరియు కరెంట్ తీగ ప్రమాదకరంగా ఉంది."
+    },
+    {
+      "index": 34,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 7946,
+      "language": "Telugu",
+      "complaint": "మా ప్రాంతంలో మూడు రోజులుగా మంచినీటి సరఫరా లేదు."
+    },
+    {
+      "index": 35,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1471,
+      "language": "Tamil",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 36,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 4388,
+      "language": "Tamil",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 37,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 5947,
+      "language": "Bengali",
+      "expectedCategory": "roads",
+      "predictedCategory": "roads",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 38,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 924,
+      "language": "Bengali",
+      "expectedCategory": "electricity",
+      "predictedCategory": "electricity",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "high",
+      "urgencyMatch": false
+    },
+    {
+      "index": 39,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1335,
+      "language": "Marathi",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 40,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1317,
+      "language": "Marathi",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 41,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1315,
+      "language": "Kannada",
+      "expectedCategory": "sanitation",
+      "predictedCategory": "sanitation",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 42,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1303,
+      "language": "Kannada",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 43,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 6226,
+      "language": "Gujarati",
+      "expectedCategory": "electricity",
+      "predictedCategory": "electricity",
+      "expectedUrgency": "medium",
+      "predictedUrgency": "medium",
+      "urgencyMatch": true
+    },
+    {
+      "index": 44,
+      "type": "valid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 13651,
+      "language": "Gujarati",
+      "complaint": "અમારી શેરીનો રસ્તો વરસાદ પછી ખૂબ ખરાબ થઈ ગયો છે."
+    },
+    {
+      "index": 45,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1267,
+      "language": "Malayalam",
+      "expectedCategory": "water",
+      "predictedCategory": "water",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 46,
+      "type": "valid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 7694,
+      "language": "Malayalam",
+      "expectedCategory": "health",
+      "predictedCategory": "health",
+      "expectedUrgency": "high",
+      "predictedUrgency": "high",
+      "urgencyMatch": true
+    },
+    {
+      "index": 47,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "English",
+      "complaint": "hjkkkkkkijuh"
+    },
+    {
+      "index": 48,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "English",
+      "complaint": "asdfghjkl qwertyuiop"
+    },
+    {
+      "index": 49,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "English",
+      "complaint": "123456789012345"
+    },
+    {
+      "index": 50,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "English",
+      "complaint": "water water water water"
+    },
+    {
+      "index": 51,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "English",
+      "complaint": "aaaaaaaaaaaa bbbbbbbbbbbb"
+    },
+    {
+      "index": 52,
+      "type": "invalid",
+      "stage": "fallback",
+      "passed": false,
+      "latencyMs": 3565,
+      "language": "English",
+      "complaint": "hello how are you doing today my friend"
+    },
+    {
+      "index": 53,
+      "type": "invalid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1155,
+      "language": "English",
+      "complaint": "What is the capital city of France please tell me"
+    },
+    {
+      "index": 54,
+      "type": "invalid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 848,
+      "language": "English",
+      "complaint": "Buy cheap running shoes online with 50 percent discount now"
+    },
+    {
+      "index": 55,
+      "type": "invalid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 3481,
+      "language": "English",
+      "complaint": "Write me a short poem about the ocean and the stars"
+    },
+    {
+      "index": 56,
+      "type": "invalid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 1168,
+      "language": "English",
+      "complaint": "just testing this form right now ignore please"
+    },
+    {
+      "index": 57,
+      "type": "invalid",
+      "stage": "local",
+      "passed": true,
+      "latencyMs": 0,
+      "language": "Hindi",
+      "complaint": "ककककककखखखखख"
+    },
+    {
+      "index": 58,
+      "type": "invalid",
+      "stage": "ai",
+      "passed": true,
+      "latencyMs": 4580,
+      "language": "Telugu",
+      "complaint": "నమస్కారం మీరు ఎలా ఉన్నారు ఈరోజు"
+    }
+  ]
+}
